@@ -11,7 +11,8 @@ from project import(
     save_transactions,
     load_transactions,
     save_budgets,
-    load_budgets
+    load_budgets,
+    search_transactions
 )
 
 
@@ -169,3 +170,44 @@ def test_budget_persistence(tmp_path):
     assert loaded[0].monthly_limit == Decimal("50000.00")
     assert isinstance(loaded[0].monthly_limit, Decimal)
     assert loaded[0].month == "2026-12"
+
+def test_search_transactions():
+    transactions = [
+        create_transaction(
+            "income", "150000", "sales",
+            "Product sales", "2026-12-01"
+        ),
+        create_transaction(
+            "expense", "20000", "electricity",
+            "Electricity bill", "2026-12-05"
+        ),
+        create_transaction(
+            "expense", "50000", "rent",
+            "Shop rent", "2026-12-06"
+        ),
+        create_transaction(
+            "expense", "15000", "electricity",
+            "Electricity bill", "2027-01-03"
+        ),
+    ]
+
+    # Search by keyword
+    results = search_transactions(
+        transactions, keyword="electricity"
+    )
+    assert len(results) == 2
+
+    # Search by transaction type
+    results = search_transactions(
+        transactions, transaction_type="income"
+    )
+    assert len(results) == 1
+
+    # Combine category and month filters
+    results = search_transactions(
+        transactions,
+        category="electricity",
+        month="2026-12",
+    )
+    assert len(results) == 1
+    assert results[0].amount == Decimal("20000")

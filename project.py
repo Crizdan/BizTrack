@@ -244,3 +244,48 @@ def load_budgets(file_path: Path) -> list[Budget]:
         )
 
     return budgets
+
+
+def search_transactions(
+    transactions: list[Transaction],
+    keyword: str | None = None,
+    transaction_type: str | None = None,
+    category: str | None = None,
+    month: str | None = None,
+) -> list[Transaction]:
+    """Search transactions using optional filters."""
+
+    results = transactions
+
+    if keyword:
+        keyword = keyword.strip().lower()
+
+        results = [
+            transaction for transaction in results
+            if keyword in transaction.description.lower()
+            or keyword in transaction.category.lower()
+        ]
+
+    if transaction_type:
+        transaction_type = transaction_type.strip().lower()
+
+        results = [
+            transaction for transaction in results
+            if transaction.transaction_type == transaction_type
+        ]
+
+    if category:
+        category = category.strip().lower()
+
+        results = [
+            transaction for transaction in results
+            if transaction.category == category
+        ]
+
+    if month:
+        results = [
+            transaction for transaction in results
+            if transaction.transaction_date.strftime("%Y-%m") == month
+        ]
+
+    return results
