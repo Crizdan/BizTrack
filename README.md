@@ -6,9 +6,9 @@ Description
 
 BizTrack is a command-line financial management application built with Python to help small business owners track their income, expenses, and monthly budgets. It was developed as my final project for Harvard University's CS50's Introduction to Programming with Python (CS50P).
 
-The application addresses a simple but important problem: small businesses need a straightforward way to monitor their financial activities, understand their cash position, and keep spending within planned limits. BizTrack provides these capabilities through an easy-to-use command-line interface, with all monetary values handled in Nigerian naira (₦).
+The application addresses a simple but important problem: small businesses need a straightforward way to monitor their financial activities, understand their cash position, and keep spending within planned limits. BizTrack provides these capabilities through an interactive command-line interface, with all monetary values handled in Nigerian naira (₦).
 
-Users can record and manage financial transactions, generate financial summaries, review monthly reports, and create budgets for different expense categories. The application calculates spending against each budget automatically using recorded expense transactions.
+Users can record and manage financial transactions, generate financial summaries, review monthly reports, and create budgets for different expense categories. The application automatically calculates spending against each budget using recorded expense transactions.
 
 Features
 
@@ -16,7 +16,7 @@ Features
 - Financial Summary: Calculate total income, total expenses, and net cash position.
 - Monthly Reports: Generate reports showing monthly income, expenses, net cash position, and spending by expense category.
 - Budget Management: Create, view, edit, and delete monthly budgets for expense categories.
-- Budget Monitoring: Compare actual expenses against monthly budget limits and identify exceeded budgets.
+- Budget Monitoring: Compare actual expenses against monthly budget limits and identify budgets that have been exceeded.
 - Data Persistence: Store transactions and budgets locally using JSON files, allowing records to remain available between application sessions.
 - Input Validation: Validate transaction amounts, dates, categories, and budget information to prevent invalid records.
 
@@ -32,10 +32,18 @@ Technologies and Libraries
 
 Project Structure
 
+BizTrack/
+├── project.py
+├── test_project.py
+├── requirements.txt
+├── README.md
+├── .gitignore
+└── data/
+
 - "project.py" — Contains the application logic, data models, financial calculations, persistence functions, and command-line interface.
-- "test_project.py" — Contains automated tests for the application's core functions.
+- "test_project.py" — Contains automated tests for the application's core functions and operations.
 - "requirements.txt" — Lists the external Python dependencies required for testing.
-- "data/" — Stores the JSON files used for transaction and budget records.
+- "data/" — Stores the JSON files used for transaction and budget records. The application creates the necessary data files when records are saved.
 - ".gitignore" — Excludes virtual environments, Python cache files, test cache files, and local financial data from version control.
 
 Installation and Setup
@@ -48,8 +56,8 @@ Requirements
 
 1. Clone the repository
 
-git clone 
-cd BizTrack https://github.com/Crizdan/BizTrack.git
+git clone https://github.com/Crizdan/BizTrack.git
+cd BizTrack
 
 2. Create a virtual environment
 
@@ -85,6 +93,8 @@ To run the automated test suite:
 
 pytest -v
 
+The test suite uses pytest to verify important application behavior, including transaction and budget operations, financial calculations, input validation, and data persistence.
+
 Design Decisions
 
 Several design decisions were made to keep BizTrack reliable, maintainable, and appropriate for its intended use.
@@ -99,8 +109,10 @@ Command-line interface: A CLI was selected to keep the project focused on Python
 
 Automated testing: Pytest was used to test important application functions and verify that core calculations and operations behave as expected.
 
+Local data storage: Transaction and budget records are stored locally in JSON files. Financial data files are excluded from version control through ".gitignore" to avoid publishing personal or business records.
+
 Scope and Limitations
 
 BizTrack is designed as a lightweight, local financial tracking tool for small businesses. It uses cash-based transaction tracking and is not intended to replace professional accounting software.
 
-The current version supports Nigerian naira only and does not include cloud synchronisation, multiple users, bank integrations, inventory management, or formal accounting features.
+The current version supports Nigerian naira only and does not include cloud synchronization, multiple users, bank integrations, inventory management, or formal accounting features.
