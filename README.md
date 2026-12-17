@@ -1,6 +1,6 @@
 BizTrack — Small Business Financial Manager
 
-Video Demo: [INSERT VIDEO URL]
+Video Demo: [Watch BizTrack Demonstration](https://youtu.be/io2mDz1I-yw?si=8fU-AkwXQIrv7Pfk)
 
 Description
 
